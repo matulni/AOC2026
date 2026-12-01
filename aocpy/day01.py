@@ -22,11 +22,11 @@ def count(data: list[Value]) -> dict[Value, Reps]:
 
 def _compute_rank_position(
     rank: Rank, new_entry: Entry, comparator: Comparator
-) -> int | None:
+) -> int:
     for i, entry in enumerate(rank):
         if comparator(new_entry, entry):
             return i
-    return None
+    return len(rank)
 
 
 def compute_rank(
@@ -35,12 +35,11 @@ def compute_rank(
     rank: list[Entry] = []
     for val, reps in counter.items():
         entry = Entry(val, reps)
-        if len(rank) < rank_len:
-            rank.append(entry)
-        else:
-            pos = _compute_rank_position(rank, entry, comparator)
-            if pos is not None:
-                rank[pos], rank[pos + 1 :] = entry, rank[pos:-1]
+        pos = _compute_rank_position(rank, entry, comparator)
+        if pos < rank_len:
+            rank.insert(pos, entry)
+            if len(rank) > rank_len:
+                rank.pop()
     return rank
 
 
