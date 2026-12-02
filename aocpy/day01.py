@@ -1,6 +1,6 @@
 from collections.abc import Callable
-from typing import NamedTuple
 from pathlib import Path
+from typing import NamedTuple
 
 type Value = int
 type Reps = int
@@ -20,9 +20,7 @@ def count(data: list[Value]) -> dict[Value, Reps]:
     return counter
 
 
-def _compute_rank_position(
-    rank: Rank, new_entry: Entry, comparator: Comparator
-) -> int:
+def _compute_rank_position(rank: Rank, new_entry: Entry, comparator: Comparator) -> int:
     for i, entry in enumerate(rank):
         if comparator(new_entry, entry):
             return i
